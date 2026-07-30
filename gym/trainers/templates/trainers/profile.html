@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="profile-header">
+
+        <div class="profile-header__avatar">
+            {{ trainer.user.first_name|first }}
+        </div>
+
+
+        <div>
+
+            <h1 class="profile-header__name">
+                {{ trainer.user.get_full_name }}
+            </h1>
+
+            <p class="profile-header__meta">
+                @{{ trainer.user.username }}
+            </p>
+
+        </div>
+
+
+        <div class="profile-header__actions">
+
+            <a href="{% url 'trainers:update' %}" 
+               class="btn btn--primary">
+                ویرایش پروفایل
+            </a>
+
+
+            <a href="{% url 'trainers:dashboard' %}" 
+               class="btn btn--secondary">
+                بازگشت به داشبورد
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="grid grid-2" style="margin-top:24px;">
+
+
+        <div class="card">
+
+
+            <div class="card__header">
+
+                <h3 class="card__title">
+                    اطلاعات حساب
+                </h3>
+
+            </div>
+
+
+
+            <div class="profile-field-row">
+
+                <div>
+
+                    <div class="profile-field-row__label">
+                        نام کاربری
+                    </div>
+
+                    <div class="profile-field-row__value">
+                        {{ trainer.user.username }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="profile-field-row">
+
+                <div>
+
+                    <div class="profile-field-row__label">
+                        ایمیل
+                    </div>
+
+                    <div class="profile-field-row__value">
+                        {{ trainer.user.email }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="card">
+
+
+            <div class="card__header">
+
+                <h3 class="card__title">
+                    اطلاعات مربی
+                </h3>
+
+            </div>
+
+
+
+            <div class="profile-field-row">
+
+                <div>
+
+                    <div class="profile-field-row__label">
+                        تخصص
+                    </div>
+
+                    <div class="profile-field-row__value">
+                        {{ trainer.specialization }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="profile-field-row">
+
+                <div>
+
+                    <div class="profile-field-row__label">
+                        سابقه کاری
+                    </div>
+
+                    <div class="profile-field-row__value">
+                        {{ trainer.experience_years }} سال
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="profile-field-row">
+
+                <div>
+
+                    <div class="profile-field-row__label">
+                        درباره مربی
+                    </div>
+
+                    <div class="profile-field-row__value">
+                        {{ trainer.bio }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

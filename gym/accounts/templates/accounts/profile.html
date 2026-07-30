@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+پروفایل کاربر
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page">
+
+    <div class="card profile-header">
+
+        <div>
+            <h1 class="profile-header__name">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </h1>
+
+            <p class="profile-header__meta">
+                {{ request.user.get_role_display }}
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="card profile-section">
+
+        <div class="profile-section__header">
+
+            <h3>
+                اطلاعات کاربر
+            </h3>
+
+        </div>
+
+
+        <div class="profile-field-row">
+
+            <div>
+                <span class="profile-field-row__label">
+                    نام کاربری
+                </span>
+
+                <div class="profile-field-row__value">
+                    {{ request.user.username }}
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="profile-field-row">
+
+            <div>
+                <span class="profile-field-row__label">
+                    نام
+                </span>
+
+                <div class="profile-field-row__value">
+                    {{ request.user.first_name }}
+                    {{ request.user.last_name }}
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="profile-field-row">
+
+            <div>
+                <span class="profile-field-row__label">
+                    ایمیل
+                </span>
+
+                <div class="profile-field-row__value">
+                    {{ request.user.email }}
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="profile-field-row">
+
+            <div>
+                <span class="profile-field-row__label">
+                    نقش
+                </span>
+
+                <div class="profile-field-row__value">
+
+                    <span class="badge badge--success">
+                        {{ request.user.get_role_display }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    {% if request.user.role == "trainer" %}
+
+        <a class="btn btn--primary"
+           href="{% url 'trainers:profile' %}">
+            پروفایل مربی
+        </a>
+
+
+    {% elif request.user.role == "member" %}
+
+        <a class="btn btn--primary"
+           href="{% url 'members:profile' %}">
+            پروفایل ورزشکار
+        </a>
+
+
+    {% endif %}
+
+
+</div>
+
+{% endblock %}

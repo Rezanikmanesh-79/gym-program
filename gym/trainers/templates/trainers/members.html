@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="section-header">
+        <div>
+            <h1>
+                ورزشکاران من
+            </h1>
+            <p>
+                لیست اعضایی که با شما تمرین می‌کنند
+            </p>
+        </div>
+    </div>
+
+
+    <div class="grid grid-auto">
+
+        {% for assignment in members %}
+
+        <div class="card card--interactive">
+
+            <div class="card__header">
+
+                <div>
+
+                    <h3 class="card__title">
+                        {{ assignment.member.user.get_full_name }}
+                    </h3>
+
+
+                    <p class="card__subtitle">
+                        {{ assignment.member.user.username }}
+                    </p>
+
+                </div>
+
+
+                <div class="card__icon">
+                    👤
+                </div>
+
+            </div>
+
+
+            <a 
+            class="btn btn--primary btn--full"
+            href="{% url 'trainers:member_detail' assignment.member.id %}">
+                مشاهده پروفایل
+            </a>
+
+
+        </div>
+
+
+        {% empty %}
+
+        <div class="card">
+
+            <h3>
+                هنوز ورزشکاری ندارید
+            </h3>
+
+            <p>
+                بعد از انتخاب مربی توسط ورزشکاران، اینجا نمایش داده می‌شوند.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

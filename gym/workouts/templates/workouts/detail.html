@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="card">
+
+
+        <div class="card__header">
+
+            <h1 class="card__title">
+                {{ workout.title }}
+            </h1>
+
+
+            <p class="card__subtitle">
+                {{ workout.description }}
+            </p>
+
+        </div>
+
+
+
+        {% if request.user == workout.trainer %}
+
+        <div class="actions">
+
+            <a 
+            class="btn btn--primary"
+            href="{% url 'workouts:update_plan' workout.id %}">
+                ویرایش برنامه
+            </a>
+
+
+            <a 
+            class="btn btn--primary"
+            href="{% url 'workouts:add_day' workout.id %}">
+                اضافه کردن روز
+            </a>
+
+
+            <a 
+            class="btn btn--danger"
+            href="{% url 'workouts:delete_plan' workout.id %}">
+                حذف برنامه
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <hr>
+
+
+        <h2>
+            روزهای تمرینی
+        </h2>
+
+
+
+        {% for day in workout.days.all %}
+
+
+        <div class="exercise-card">
+
+
+            <h3>
+
+                <a href="{% url 'workouts:day_detail' day.id %}">
+
+                    {{ day.day_name }}
+
+                </a>
+
+            </h3>
+
+
+
+            {% if request.user == workout.trainer %}
+
+
+            <div class="actions">
+
+
+                <a 
+                class="btn btn--secondary"
+                href="{% url 'workouts:update_day' day.id %}">
+                    ویرایش روز
+                </a>
+
+
+
+                <a 
+                class="btn btn--primary"
+                href="{% url 'workouts:add_exercise' day.id %}">
+                    اضافه کردن حرکت
+                </a>
+
+
+            </div>
+
+
+            {% endif %}
+
+
+
+            <br>
+
+
+            <a 
+            class="btn btn--secondary"
+            href="{% url 'workouts:day_detail' day.id %}">
+                مشاهده حرکات
+            </a>
+
+
+
+        </div>
+
+
+
+        {% empty %}
+
+
+        <p>
+            هنوز روز تمرینی ساخته نشده است.
+        </p>
+
+
+        {% endfor %}
+
+
+
+        <br>
+
+
+        <a 
+        class="btn btn--secondary"
+        href="{% url 'workouts:member_workouts' workout.member.id %}">
+
+            بازگشت به برنامه‌ها
+
+        </a>
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

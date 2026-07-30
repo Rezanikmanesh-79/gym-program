@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="card">
+
+        <div class="card__header">
+
+            <h1 class="card__title">
+                {{ day.day_name }}
+            </h1>
+
+            <p class="card__subtitle">
+                برنامه:
+                {{ day.plan.title }}
+            </p>
+
+        </div>
+
+
+
+        <h2>
+            حرکات تمرینی
+        </h2>
+
+
+
+        {% for exercise in day.exercises.all %}
+
+
+        <div class="exercise-card">
+
+
+            <h3>
+                {{ exercise.name }}
+            </h3>
+
+
+            <div class="exercise-info">
+
+                <span>
+                    {{ exercise.sets }} ست
+                </span>
+
+
+                <span>
+                    {{ exercise.reps }} تکرار
+                </span>
+
+
+                <span>
+                    {{ exercise.rest_time }} ثانیه استراحت
+                </span>
+
+            </div>
+
+
+
+            {% if exercise.notes %}
+
+            <p class="exercise-note">
+
+                {{ exercise.notes }}
+
+            </p>
+
+            {% endif %}
+
+
+
+
+            {% if request.user == day.plan.trainer %}
+
+
+            <div class="actions">
+
+
+                <a 
+                class="btn btn--primary"
+                href="{% url 'workouts:update_exercise' exercise.id %}">
+                    ویرایش
+                </a>
+
+
+
+                <a 
+                class="btn btn--danger"
+                href="{% url 'workouts:delete_exercise' exercise.id %}">
+                    حذف
+                </a>
+
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+        {% empty %}
+
+
+        <p>
+            هنوز حرکتی برای این روز ثبت نشده است.
+        </p>
+
+
+        {% endfor %}
+
+
+
+        <br>
+
+
+        <a 
+        class="btn btn--secondary"
+        href="{% url 'workouts:detail' day.plan.id %}">
+
+            بازگشت به برنامه
+
+        </a>
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

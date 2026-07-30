@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}
+انتخاب مربی
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page">
+
+    <div class="card">
+
+
+        <div class="card__header">
+
+            <h2 class="card__title">
+                انتخاب مربی
+            </h2>
+
+
+            <p class="card__subtitle">
+                مربی مناسب خود را انتخاب کنید
+            </p>
+
+        </div>
+
+
+
+        {% for trainer in trainers %}
+
+
+
+        <div class="workout-card">
+
+
+            <h3 class="workout-card__title">
+                {{ trainer.user.get_full_name }}
+            </h3>
+
+
+
+            <div class="info">
+
+
+                <p>
+                    <strong>
+                        نام کاربری:
+                    </strong>
+
+                    {{ trainer.user.username }}
+                </p>
+
+
+
+                <p>
+                    <strong>
+                        تخصص:
+                    </strong>
+
+                    {{ trainer.specialization|default:"ثبت نشده" }}
+                </p>
+
+
+
+                <p>
+                    <strong>
+                        درباره مربی:
+                    </strong>
+
+                    {{ trainer.bio|default:"توضیحی ثبت نشده" }}
+                </p>
+
+
+            </div>
+
+
+
+            <div class="actions">
+
+
+                <form method="post" action="{% url 'members:assign_trainer' %}">
+
+                    {% csrf_token %}
+
+
+                    <input
+                        type="hidden"
+                        name="trainer_id"
+                        value="{{ trainer.id }}"
+                    >
+
+
+
+                    <button 
+                    class="btn btn--primary"
+                    type="submit">
+
+                        انتخاب این مربی
+
+                    </button>
+
+
+                </form>
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+        {% empty %}
+
+
+
+        <div class="empty-state">
+
+            <h3>
+                مربی‌ای پیدا نشد
+            </h3>
+
+            <p>
+                در حال حاضر مربی فعالی وجود ندارد.
+            </p>
+
+        </div>
+
+
+
+        {% endfor %}
+
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

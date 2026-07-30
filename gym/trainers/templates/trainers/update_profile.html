@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="card">
+
+        <div class="card__header">
+
+            <div>
+                <h2 class="card__title">
+                    ویرایش پروفایل
+                </h2>
+
+                <p class="card__subtitle">
+                    اطلاعات مربی خود را بروزرسانی کنید
+                </p>
+            </div>
+
+        </div>
+
+
+        <form method="post">
+
+            {% csrf_token %}
+
+
+            {% for field in form %}
+
+            <div class="field">
+
+                <label class="field__label">
+                    {{ field.label }}
+                </label>
+
+
+                {{ field }}
+
+
+                {% if field.errors %}
+
+                    <div class="field__error">
+                        {{ field.errors }}
+                    </div>
+
+                {% endif %}
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+
+            <div class="flex gap-3">
+
+
+                <button 
+                    type="submit"
+                    class="btn btn--primary">
+
+                    ذخیره تغییرات
+
+                </button>
+
+
+
+                <a 
+                    href="{% url 'trainers:profile' %}"
+                    class="btn btn--secondary">
+
+                    انصراف
+
+                </a>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

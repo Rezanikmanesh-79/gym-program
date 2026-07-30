@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="card">
+
+        <div class="card__header">
+            <h2 class="card__title">
+                ویرایش پروفایل
+            </h2>
+
+            <p class="card__subtitle">
+                اطلاعات کاربری خود را تغییر دهید
+            </p>
+        </div>
+
+
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            {% for field in form %}
+
+            <div class="field">
+
+                <label class="field__label">
+                    {{ field.label }}
+                </label>
+
+
+                {{ field }}
+
+
+                {% if field.errors %}
+
+                <div class="field__error">
+                    {{ field.errors }}
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+            {% endfor %}
+
+
+
+            <button 
+            class="btn btn--primary"
+            type="submit">
+
+                ذخیره تغییرات
+
+            </button>
+
+
+            <a 
+            class="btn btn--secondary"
+            href="{% url 'accounts:profile' %}">
+
+                بازگشت
+
+            </a>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

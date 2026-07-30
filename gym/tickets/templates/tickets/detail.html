@@ -1,0 +1,35 @@
+<!-- templates/tickets/detail.html -->
+{% extends "base.html" %}
+{% block title %}تیکت شماره {{ ticket.id }}{% endblock %}
+
+{% block content %}
+
+<h2>تیکت شماره {{ ticket.id }} - {{ ticket.title }}</h2>
+
+<p><strong>وضعیت:</strong> {{ ticket.get_status_display }}</p>
+<p><strong>اولویت:</strong> {{ ticket.get_priority_display }}</p>
+<p><strong>دسته‌بندی:</strong> {{ ticket.category }}</p>
+<p><strong>SLA:</strong> {{ ticket.sla_due_at }}</p>
+
+<hr>
+
+<h3>توضیحات</h3>
+<p>{{ ticket.description }}</p>
+
+<hr>
+
+<h3>پیام‌ها</h3>
+
+{% for msg in ticket.messages.all %}
+    {% if not msg.is_internal %}
+        <div style="border:1px solid #ccc; margin-bottom:10px; padding:8px;">
+            <strong>{{ msg.author }}</strong>
+            <small>{{ msg.created_at|date:"Y-m-d H:i" }}</small>
+            <p>{{ msg.body }}</p>
+        </div>
+    {% endif %}
+{% empty %}
+    <p>هنوز پیامی ثبت نشده است.</p>
+{% endfor %}
+
+{% endblock %}

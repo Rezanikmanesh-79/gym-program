@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+
+    <div class="card__header">
+
+        <h1 class="card__title">
+            پروفایل ورزشکار
+        </h1>
+
+        <p class="card__subtitle">
+            اطلاعات شخصی و وضعیت بدنی ورزشکار
+        </p>
+
+    </div>
+
+
+
+    <div class="info-card">
+
+
+        <h2>
+            {{ member.user.get_full_name|default:member.user.username }}
+        </h2>
+
+
+
+        <div class="info">
+
+
+            <p>
+                <strong>
+                    نام کاربری:
+                </strong>
+
+                {{ member.user.username }}
+            </p>
+
+
+
+            <p>
+                <strong>
+                    ایمیل:
+                </strong>
+
+                {{ member.user.email }}
+            </p>
+
+
+
+            <p>
+                <strong>
+                    شماره تماس:
+                </strong>
+
+                {{ member.user.phone_number }}
+            </p>
+
+
+
+            <p>
+                <strong>
+                    تاریخ تولد:
+                </strong>
+
+                {{ member.birth_date|default:"ثبت نشده" }}
+            </p>
+
+
+
+            <p>
+                <strong>
+                    قد:
+                </strong>
+
+                {{ member.height|default:"ثبت نشده" }} cm
+
+            </p>
+
+
+
+            <p>
+                <strong>
+                    وزن:
+                </strong>
+
+                {{ member.weight|default:"ثبت نشده" }} kg
+
+            </p>
+
+
+
+            <p>
+                <strong>
+                    BMI:
+                </strong>
+
+
+                {% if member.bmi %}
+
+                    {{ member.bmi }}
+
+                {% else %}
+
+                    ثبت نشده
+
+                {% endif %}
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="actions">
+
+
+        <a 
+        class="btn btn--primary"
+        href="{% url 'workouts:member_workouts' member.id %}">
+
+            مدیریت برنامه‌های ورزشی
+
+        </a>
+
+
+
+        {% comment %}
+
+        <a 
+        class="btn btn--secondary"
+        href="{% url 'nutrition:member_nutrition' member.id %}">
+
+            برنامه غذایی
+
+        </a>
+
+        {% endcomment %}
+
+
+
+        <a 
+        class="btn btn--secondary"
+        href="{% url 'trainers:members' %}">
+
+            بازگشت به ورزشکاران
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

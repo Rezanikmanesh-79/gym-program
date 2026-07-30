@@ -1,0 +1,85 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="{% block description %}Gym Management System{% endblock %}">
+
+    <meta name="theme-color" content="#09090b">
+
+
+    <title>
+        {% block title %}
+            Gym Management
+        {% endblock %}
+    </title>
+
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+    <!-- Page CSS -->
+    {% block extra_css %}
+    {% endblock %}
+
+
+</head>
+
+
+<body>
+
+
+    <!-- Navigation -->
+    {% include "includes/navbar.html" %}
+
+
+
+    <!-- Optional Sidebar -->
+    {% block sidebar %}
+    {% endblock %}
+
+
+
+
+    <main class="main-content">
+
+
+        {% block content %}
+        {% endblock %}
+
+
+    </main>
+
+
+
+
+    <!-- Footer -->
+    {% include "includes/footer.html" %}
+
+
+
+
+
+    <!-- Global JS -->
+    <script src="{% static 'js/app.js' %}"></script>
+
+
+
+    <!-- Page JS -->
+    {% block extra_js %}
+    {% endblock %}
+
+
+
+</body>
+
+</html>
+

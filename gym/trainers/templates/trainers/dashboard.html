@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="section-header">
+
+        <div>
+            <span class="eyebrow">
+                Trainer Panel
+            </span>
+
+            <h1>
+                داشبورد مربی
+            </h1>
+
+            <p>
+                خوش آمدی {{ request.user.username }}
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="widget-grid">
+
+
+        <a href="{% url 'trainers:profile' %}"
+           class="card action-card card--interactive">
+
+            <div class="card__icon">
+                👤
+            </div>
+
+            <div>
+                <h3 class="card__title">
+                    پروفایل من
+                </h3>
+
+                <p class="card__subtitle">
+                    مشاهده و ویرایش اطلاعات مربی
+                </p>
+            </div>
+
+        </a>
+
+
+
+        <a href="{% url 'trainers:members' %}"
+           class="card action-card card--interactive">
+
+            <div class="card__icon">
+                🏋️
+            </div>
+
+            <div>
+                <h3 class="card__title">
+                    ورزشکاران من
+                </h3>
+
+                <p class="card__subtitle">
+                    مدیریت و مشاهده اعضای تحت تمرین
+                </p>
+            </div>
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+{% endblock %}

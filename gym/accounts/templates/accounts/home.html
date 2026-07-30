@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page">
+
+    <section class="section">
+
+        <div class="card card--glass animate-fade-in">
+
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">Dashboard</span>
+                    <h1>خوش آمدید</h1>
+                    <p>از منوی زیر وارد بخش مورد نظر شوید.</p>
+                </div>
+            </div>
+
+            {% if user.is_authenticated %}
+
+                <div class="flex gap-4 flex-wrap">
+
+                    {% if user.role == "admin" %}
+
+                        <a href="{% url 'admin:index' %}" class="btn btn--primary">
+                            پنل مدیریت
+                        </a>
+
+                    {% elif user.role == "trainer" %}
+
+                        <a href="{% url 'trainers:dashboard' %}" class="btn btn--primary">
+                            داشبورد مربی
+                        </a>
+
+                    {% elif user.role == "member" %}
+
+                        <a href="{% url 'members:dashboard' %}" class="btn btn--primary">
+                            داشبورد ورزشکار
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert--info">
+                    <div>
+                        <div class="alert__title">
+                            ورود مورد نیاز است
+                        </div>
+                        <div class="alert__body">
+                            برای استفاده از امکانات سایت ابتدا وارد حساب کاربری شوید یا ثبت‌نام کنید.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 flex-wrap" style="margin-top: var(--space-6);">
+
+                    <a href="{% url 'accounts:login' %}" class="btn btn--primary">
+                        ورود
+                    </a>
+
+                    <a href="{% url 'accounts:register' %}" class="btn btn--secondary">
+                        ثبت‌نام
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="card">
+
+        <h2 class="card__title">
+            تایید حذف
+        </h2>
+
+        <p class="card__subtitle">
+            آیا مطمئن هستید که می‌خواهید حذف کنید؟
+        </p>
+
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <button 
+                class="btn btn--danger"
+                type="submit">
+
+                بله، حذف کن
+
+            </button>
+
+
+            <a 
+                class="btn btn--secondary"
+                href="javascript:history.back()">
+
+                انصراف
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

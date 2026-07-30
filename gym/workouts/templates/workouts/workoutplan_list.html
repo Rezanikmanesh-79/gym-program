@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="card">
+
+
+        <div class="card__header">
+
+            <h2 class="card__title">
+                برنامه‌های تمرینی
+            </h2>
+
+
+            <p class="card__subtitle">
+                مدیریت برنامه‌های ورزشی
+            </p>
+
+        </div>
+
+
+
+        {% for workout in workouts %}
+
+
+
+        <div class="workout-card">
+
+
+            <h3 class="workout-card__title">
+
+                <a href="{% url 'workouts:detail' workout.id %}">
+                    {{ workout.title }}
+                </a>
+
+            </h3>
+
+
+
+            <p>
+                {{ workout.description }}
+            </p>
+
+
+
+            <div class="info">
+
+
+                <p>
+                    <strong>
+                        شروع برنامه:
+                    </strong>
+
+                    {{ workout.start_date }}
+
+                </p>
+
+
+
+                <p>
+                    <strong>
+                        ورزشکار:
+                    </strong>
+
+                    {{ workout.member.user.get_full_name }}
+
+                </p>
+
+
+
+                <p>
+                    <strong>
+                        مربی:
+                    </strong>
+
+                    {{ workout.trainer.get_full_name }}
+
+                </p>
+
+
+            </div>
+
+
+
+
+            <div class="actions">
+
+
+                <a 
+                class="btn btn--primary"
+                href="{% url 'workouts:detail' workout.id %}">
+
+                    مشاهده
+
+                </a>
+
+
+
+
+                {% if request.user == workout.trainer %}
+
+
+                <a 
+                class="btn btn--secondary"
+                href="{% url 'workouts:update_plan' workout.id %}">
+
+                    ویرایش
+
+                </a>
+
+
+
+                <a 
+                class="btn btn--danger"
+                href="{% url 'workouts:delete_plan' workout.id %}">
+
+                    حذف
+
+                </a>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+
+        {% empty %}
+
+
+
+        <div class="empty-state">
+
+
+            {% if request.user.trainer_profile %}
+
+
+            <h3>
+                هنوز برنامه‌ای ساخته نشده
+            </h3>
+
+
+            <p>
+                برای این ورزشکار یک برنامه تمرینی ایجاد کنید.
+            </p>
+
+
+
+            <a
+            class="btn btn--primary"
+            href="{% url 'workouts:create_plan' view.kwargs.member_id %}">
+
+                + افزودن برنامه تمرینی
+
+            </a>
+
+
+
+            {% else %}
+
+
+
+            <h3>
+                هنوز برنامه‌ای ندارید
+            </h3>
+
+
+            <p>
+                مربی شما هنوز برنامه تمرینی ایجاد نکرده است.
+            </p>
+
+
+
+            {% endif %}
+
+
+
+        </div>
+
+
+
+        {% endfor %}
+
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

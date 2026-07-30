@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+<div class="page">
+
+    <div class="card">
+
+
+        <div class="card__header">
+
+            <h1 class="card__title">
+                داشبورد ورزشکار
+            </h1>
+
+
+            <p class="card__subtitle">
+                خوش آمدی {{ request.user.username }}
+            </p>
+
+        </div>
+
+
+
+        <div class="actions">
+
+
+            <a 
+            class="btn btn--primary"
+            href="{% url 'members:profile' %}">
+                پروفایل من
+            </a>
+
+
+
+            <a 
+            class="btn btn--secondary"
+            href="{% url 'workouts:member_workouts' request.user.member_profile.id %}">
+                برنامه‌های تمرینی من
+            </a>
+
+
+        </div>
+
+
+
+        <hr>
+
+
+
+        {% if trainer_assignment %}
+
+
+
+        <div class="workout-card">
+
+
+            <h3 class="workout-card__title">
+                مربی فعلی شما
+            </h3>
+
+
+
+            <div class="info">
+
+
+                <p>
+                    <strong>
+                        نام:
+                    </strong>
+
+                    {{ trainer_assignment.trainer.user.get_full_name }}
+                </p>
+
+
+
+                <p>
+                    <strong>
+                        تخصص:
+                    </strong>
+
+                    {{ trainer_assignment.trainer.specialization }}
+                </p>
+
+
+                <p>
+                    <strong>
+                        درباره مربی:
+                    </strong>
+
+                    {{ trainer_assignment.trainer.bio }}
+                </p>
+
+
+            </div>
+
+
+
+            <div class="actions">
+
+
+                <a 
+                class="btn btn--secondary"
+                href="{% url 'members:select_trainer' %}">
+                    تغییر مربی
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        {% else %}
+
+
+
+        <div class="empty-state">
+
+
+            <h3>
+                هنوز مربی انتخاب نکرده‌اید
+            </h3>
+
+
+            <p>
+                برای دریافت برنامه تمرینی ابتدا یک مربی انتخاب کنید.
+            </p>
+
+
+
+            <a 
+            class="btn btn--primary"
+            href="{% url 'members:select_trainer' %}">
+                انتخاب مربی
+            </a>
+
+
+        </div>
+
+
+
+        {% endif %}
+
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

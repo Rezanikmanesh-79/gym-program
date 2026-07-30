@@ -1,0 +1,92 @@
+<nav class="navbar">
+
+    <div class="container navbar__inner">
+
+
+        <a class="navbar__brand" href="/">
+            باشگاه حرفه‌ای
+        </a>
+
+
+
+        <div class="navbar__links">
+
+
+            <a class="nav-link" href="/">
+                خانه
+            </a>
+
+
+            {% if user.is_authenticated %}
+
+
+                {% if user.role == "admin" %}
+
+                    <a class="nav-link" href="{% url 'admin:index' %}">
+                        داشبورد
+                    </a>
+
+
+                {% elif user.role == "trainer" %}
+
+                    <a class="nav-link" href="{% url 'trainers:dashboard' %}">
+                        داشبورد
+                    </a>
+
+
+                {% elif user.role == "member" %}
+
+                    <a class="nav-link" href="{% url 'members:dashboard' %}">
+                        داشبورد
+                    </a>
+
+                {% endif %}
+
+
+
+                <a class="nav-link" href="{% url 'accounts:profile' %}">
+                    پروفایل
+                </a>
+
+
+
+                <a class="nav-link" href="{% url 'tickets:create' %}">
+                    ارسال تیکت
+                </a>
+
+
+
+                <form method="post" action="{% url 'accounts:logout' %}">
+                    
+                    {% csrf_token %}
+
+                    <button class="btn btn--danger" type="submit">
+                        خروج
+                    </button>
+
+                </form>
+
+
+
+            {% else %}
+
+
+                <a class="btn btn--primary" href="{% url 'accounts:login' %}">
+                    ورود
+                </a>
+
+
+                <a class="btn btn--secondary" href="{% url 'accounts:register' %}">
+                    ثبت نام
+                </a>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+</nav>

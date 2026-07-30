@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}
+پروفایل ورزشکار
+{% endblock %}
+
+{% block content %}
+
+<div class="page">
+
+    <div class="card">
+
+        <div class="card__header">
+
+            {% if member.avatar %}
+            <div class="profile-avatar">
+                <img src="{{ member.avatar.url }}" alt="avatar">
+            </div>
+            {% endif %}
+
+            <div>
+
+                <h2 class="card__title">
+                    {{ member.user.get_full_name }}
+                </h2>
+
+                <p class="card__subtitle">
+                    @{{ member.user.username }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-grid">
+
+            <div class="profile-section">
+
+                <h3>
+                    اطلاعات حساب
+                </h3>
+
+                <div class="info-row">
+                    <span>ایمیل</span>
+                    <strong>{{ member.user.email }}</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>شماره تماس</span>
+                    <strong>{{ member.user.phone_number }}</strong>
+                </div>
+
+            </div>
+
+
+
+            <div class="profile-section">
+
+                <h3>
+                    وضعیت بدنی
+                </h3>
+
+                <div class="info-row">
+                    <span>قد</span>
+                    <strong>{{ member.height }} cm</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>وزن</span>
+                    <strong>{{ member.weight }} kg</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>تاریخ تولد</span>
+                    <strong>{{ member.birth_date }}</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>هدف</span>
+                    <strong>{{ member.get_goal_display }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="actions">
+
+            <a class="btn btn--primary"
+               href="{% url 'members:update' %}">
+                ویرایش پروفایل
+            </a>
+
+            <a class="btn btn--secondary"
+               href="{% url 'members:dashboard' %}">
+                بازگشت
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

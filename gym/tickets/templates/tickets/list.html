@@ -1,0 +1,40 @@
+<!-- templates/tickets/list.html -->
+{% extends "base.html" %}
+{% block title %}تیکت‌های من{% endblock %}
+
+{% block content %}
+<h2>تیکت‌های من</h2>
+
+<p>
+    <a href="{% url 'tickets:create' %}">ایجاد تیکت جدید</a>
+</p>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>شماره</th>
+        <th>عنوان</th>
+        <th>وضعیت</th>
+        <th>اولویت</th>
+        <th>تاریخ ایجاد</th>
+    </tr>
+
+    {% for ticket in tickets %}
+    <tr>
+        <td>#{{ ticket.id }}</td>
+        <td>
+            <a href="{% url 'tickets:detail' ticket.id %}">
+                {{ ticket.title }}
+            </a>
+        </td>
+        <td>{{ ticket.get_status_display }}</td>
+        <td>{{ ticket.get_priority_display }}</td>
+        <td>{{ ticket.created_at|date:"Y-m-d H:i" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">هیچ تیکتی پیدا نشد.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
