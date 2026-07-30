@@ -1,15 +1,103 @@
-<!-- templates/tickets/create.html -->
 {% extends "base.html" %}
-{% block title %}ایجاد تیکت{% endblock %}
+
+{% block title %}
+ایجاد تیکت
+{% endblock %}
+
 
 {% block content %}
-<h2>ایجاد تیکت جدید</h2>
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
+<div class="page">
 
-    <button type="submit">ثبت</button>
-</form>
+    <div class="card">
+
+
+        <div class="card__header">
+
+            <h2 class="card__title">
+                ارسال تیکت
+            </h2>
+
+            <p class="card__subtitle">
+                مشکل یا درخواست خود را ارسال کنید.
+            </p>
+
+        </div>
+
+
+
+        <form method="post">
+
+            {% csrf_token %}
+
+
+
+            {% for field in form %}
+
+            <div class="field">
+
+
+                <label class="field__label">
+
+                    {{ field.label }}
+
+                </label>
+
+
+
+                {{ field }}
+
+
+
+                {% if field.errors %}
+
+                <div class="field__error">
+
+                    {{ field.errors }}
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+
+            <div class="actions">
+
+
+                <button 
+                class="btn btn--primary"
+                type="submit">
+
+                    ثبت تیکت
+
+                </button>
+
+
+
+                <a 
+                class="btn btn--secondary"
+                href="/">
+
+                    بازگشت
+
+                </a>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
 
 {% endblock %}
