@@ -1,10 +1,12 @@
 from django.urls import path
 
 from .views import (
+    HomeView,
     UserLoginView,
     RegisterView,
     ProfileView,
-    HomeView,
+    VerifyNoticeView,
+    activate,
 )
 
 from django.contrib.auth.views import LogoutView
@@ -21,13 +23,11 @@ urlpatterns = [
         name="register"
     ),
 
-
     path(
         "login/",
         UserLoginView.as_view(),
         name="login"
     ),
-
 
     path(
         "logout/",
@@ -37,7 +37,6 @@ urlpatterns = [
         name="logout"
     ),
 
-
     path(
         "profile/",
         ProfileView.as_view(),
@@ -45,8 +44,20 @@ urlpatterns = [
     ),
 
     path(
-    "",
-    HomeView.as_view(),
-    name="home"
-),
+        "verify-notice/",
+        VerifyNoticeView.as_view(),
+        name="verify_notice"
+    ),
+
+    path(
+        "activate/<uid>/<token>/",
+        activate,
+        name="activate"
+    ),
+
+    path(
+        "",
+        HomeView.as_view(),
+        name="home"
+    ),
 ]

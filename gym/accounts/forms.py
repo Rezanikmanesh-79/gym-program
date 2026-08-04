@@ -1,11 +1,6 @@
 from django import forms
-from django.contrib.auth.forms import (
-    UserCreationForm,
-    AuthenticationForm
-)
-
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from .models import User
-
 
 
 class RegisterForm(UserCreationForm):
@@ -14,19 +9,11 @@ class RegisterForm(UserCreationForm):
         choices=[
             (User.Role.TRAINER, "مربی"),
             (User.Role.MEMBER, "ورزشکار"),
-        ],
-        widget=forms.Select(
-            attrs={
-                "class": "select"
-            }
-        )
+        ]
     )
 
-
     class Meta:
-
         model = User
-
         fields = (
             "username",
             "first_name",
@@ -43,19 +30,14 @@ class RegisterForm(UserCreationForm):
 
         super().__init__(*args, **kwargs)
 
-
         for name, field in self.fields.items():
 
-            if name != "role":
-
-                field.widget.attrs.update({
-                    "class": "input"
-                })
+            field.widget.attrs.update({
+                "class": "input"
+            })
 
 
-
-
-
+# باید کاملاً بیرون RegisterForm باشد
 class LoginForm(AuthenticationForm):
 
     role = forms.ChoiceField(
@@ -70,7 +52,6 @@ class LoginForm(AuthenticationForm):
         )
     )
 
-
     username = forms.CharField(
         widget=forms.TextInput(
             attrs={
@@ -80,7 +61,6 @@ class LoginForm(AuthenticationForm):
         )
     )
 
-
     password = forms.CharField(
         widget=forms.PasswordInput(
             attrs={
@@ -89,3 +69,13 @@ class LoginForm(AuthenticationForm):
             }
         )
     )
+
+
+    def confirm_login_allowed(self, user):
+
+        super().confirm_login_allowed(user)
+
+        if not user.is_verified:
+            raise forms.ValidationError(
+                "ابتدا ایمیل خود را تایید کنید."
+            )

@@ -1,28 +1,47 @@
 from django.contrib.auth.views import LoginView
-from django.contrib.auth import login
-from django.views.generic import CreateView, DetailView
+from django.views.generic import CreateView, TemplateView
 from django.urls import reverse_lazy, reverse
 from django.shortcuts import redirect
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views import View
-from django.views.generic import TemplateView
+
+from django.utils.http import urlsafe_base64_decode
+from django.utils.encoding import force_str
+
+from .tokens import account_activation_token
 from .forms import LoginForm, RegisterForm
 from .models import User
+from .tasks import send_activation_email_task
 
 from trainers.models import TrainerProfile
 from members.models import MemberProfile
 
 
-
 class HomeView(TemplateView):
-
     template_name = "accounts/home.html"
+
+
+class VerifyNoticeView(TemplateView):
+    template_name = "accounts/verify_notice.html"
+
 
 class UserLoginView(LoginView):
 
     form_class = LoginForm
     template_name = "accounts/login.html"
     redirect_authenticated_user = True
+
+
+    def form_valid(self, form):
+
+        user = form.get_user()
+
+        if not user.is_verified:
+            return redirect(
+                "accounts:verify_notice"
+            )
+
+        return super().form_valid(form)
 
 
     def get_success_url(self):
@@ -41,8 +60,9 @@ class UserLoginView(LoginView):
             )
 
 
-        return reverse("home")
-
+        return reverse(
+            "accounts:home"
+        )
 
 
 
@@ -50,7 +70,10 @@ class RegisterView(CreateView):
 
     form_class = RegisterForm
     template_name = "accounts/register.html"
-    success_url = reverse_lazy("accounts:profile")
+
+    success_url = reverse_lazy(
+        "accounts:verify_notice"
+    )
 
 
     def form_valid(self, form):
@@ -59,6 +82,14 @@ class RegisterView(CreateView):
 
         user = self.object
 
+
+        # کاربر ساخته می‌شود ولی تایید ایمیل ندارد
+        user.is_active = True
+        user.is_verified = False
+        user.save()
+
+
+        # ساخت پروفایل بر اساس نقش
 
         if user.role == User.Role.TRAINER:
 
@@ -74,9 +105,10 @@ class RegisterView(CreateView):
             )
 
 
-        login(
-            self.request,
-            user
+        # ارسال ایمیل با Celery
+
+        send_activation_email_task.delay(
+            user.id
         )
 
 
@@ -84,17 +116,77 @@ class RegisterView(CreateView):
 
 
 
-
-
-
 class ProfileView(LoginRequiredMixin, View):
+
 
     def get(self, request):
 
-        if request.user.role == "trainer":
-            return redirect("trainers:profile")
+        if request.user.role == User.Role.TRAINER:
 
-        elif request.user.role == "member":
-            return redirect("members:profile")
+            return redirect(
+                "trainers:profile"
+            )
 
-        return redirect("/")
+
+        elif request.user.role == User.Role.MEMBER:
+
+            return redirect(
+                "members:profile"
+            )
+
+
+        return redirect(
+            "accounts:home"
+        )
+
+
+
+def activate(request, uid, token):
+
+    try:
+
+        uid = force_str(
+            urlsafe_base64_decode(uid)
+        )
+
+
+        user = User.objects.get(
+            pk=uid
+        )
+
+
+    except (
+        TypeError,
+        ValueError,
+        OverflowError,
+        User.DoesNotExist
+    ):
+
+        user = None
+
+
+
+    if user and account_activation_token.check_token(
+        user,
+        token
+    ):
+
+        user.is_verified = True
+        user.is_active = True
+
+        user.save(
+            update_fields=[
+                "is_verified",
+                "is_active"
+            ]
+        )
+
+
+        return redirect(
+            "accounts:login"
+        )
+
+
+    return redirect(
+        "accounts:home"
+    )

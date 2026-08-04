@@ -1,0 +1,9 @@
+<h2>سلام {{ user.username }}</h2>
+
+<p>
+برای فعال کردن حساب باشگاه روی لینک زیر کلیک کنید:
+</p>
+
+<a href="http://{{ domain }}{% url 'accounts:activate' uid token %}">
+فعال سازی حساب
+</a>

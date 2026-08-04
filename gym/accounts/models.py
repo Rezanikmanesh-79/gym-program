@@ -9,7 +9,9 @@ class User(AbstractUser):
         TRAINER = "trainer", "مربی"
         MEMBER = "member", "ورزشکار"
 
-
+    email = models.EmailField(
+        unique=True,
+    )
     role = models.CharField(
         max_length=20,
         choices=Role.choices,
