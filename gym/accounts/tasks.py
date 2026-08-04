@@ -10,8 +10,15 @@ User = get_user_model()
 @shared_task
 def send_activation_email_task(user_id):
 
-    user = User.objects.get(
-        id=user_id
-    )
+    try:
+        user = User.objects.get(
+            id=user_id
+        )
+
+    except User.DoesNotExist:
+        return "User not found"
+
 
     send_activation_email(user)
+
+    return "Email sent"

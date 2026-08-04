@@ -1,5 +1,9 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth.forms import (
+    UserCreationForm,
+    AuthenticationForm
+)
+
 from .models import User
 
 
@@ -12,8 +16,11 @@ class RegisterForm(UserCreationForm):
         ]
     )
 
+
     class Meta:
+
         model = User
+
         fields = (
             "username",
             "first_name",
@@ -30,6 +37,7 @@ class RegisterForm(UserCreationForm):
 
         super().__init__(*args, **kwargs)
 
+
         for name, field in self.fields.items():
 
             field.widget.attrs.update({
@@ -37,7 +45,10 @@ class RegisterForm(UserCreationForm):
             })
 
 
-# باید کاملاً بیرون RegisterForm باشد
+        self.fields["email"].required = True
+
+
+
 class LoginForm(AuthenticationForm):
 
     role = forms.ChoiceField(
@@ -52,6 +63,7 @@ class LoginForm(AuthenticationForm):
         )
     )
 
+
     username = forms.CharField(
         widget=forms.TextInput(
             attrs={
@@ -60,6 +72,7 @@ class LoginForm(AuthenticationForm):
             }
         )
     )
+
 
     password = forms.CharField(
         widget=forms.PasswordInput(
@@ -75,7 +88,9 @@ class LoginForm(AuthenticationForm):
 
         super().confirm_login_allowed(user)
 
+
         if not user.is_verified:
+
             raise forms.ValidationError(
                 "ابتدا ایمیل خود را تایید کنید."
             )

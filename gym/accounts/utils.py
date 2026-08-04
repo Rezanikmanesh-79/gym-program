@@ -31,6 +31,8 @@ def send_activation_email(user):
         to=[user.email]
     )
 
+
     email.content_subtype = "html"
+
 
     email.send()
