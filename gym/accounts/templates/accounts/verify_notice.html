@@ -1,6 +1,31 @@
-<h2>ثبت‌نام موفق بود</h2>
+{% extends "base.html" %}
 
-<p>
-ایمیل فعال‌سازی برای شما ارسال شد.
-لطفاً صندوق ورودی یا Spam را بررسی کنید.
-</p>
+{% block title %}ثبت‌نام موفق{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="card card--glass">
+
+        <div class="card__header">
+            <div>
+                <h2 class="card__title text-success">ثبت‌نام با موفقیت انجام شد</h2>
+                <p class="card__subtitle">
+                    حساب کاربری شما ایجاد شد، اما برای استفاده از آن باید ایمیل خود را تأیید کنید.
+                </p>
+            </div>
+        </div>
+
+        <div class="alert alert--success">
+            <div>
+                <div class="alert__title">ایمیل فعال‌سازی ارسال شد</div>
+                <div class="alert__body">
+                    لطفاً صندوق ورودی (Inbox) و در صورت نیاز پوشه‌های
+                    <strong>Spam</strong> یا <strong>Junk</strong>
+                    را بررسی کنید و روی لینک فعال‌سازی کلیک کنید.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

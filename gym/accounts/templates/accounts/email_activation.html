@@ -1,9 +1,43 @@
-<h2>سلام {{ user.username }}</h2>
+<h2 style="margin-top:0;color:#111827;">
+    سلام {{ user.username }} 👋
+</h2>
 
 <p>
-برای فعال کردن حساب باشگاه روی لینک زیر کلیک کنید:
+    از ثبت‌نام شما در سامانه مدیریت باشگاه سپاسگزاریم.
+    برای فعال‌سازی حساب کاربری، روی دکمه زیر کلیک کنید.
 </p>
 
-<a href="http://{{ domain }}{% url 'accounts:activate' uid token %}">
-فعال سازی حساب
-</a>
+<div style="text-align:center;margin:30px 0;">
+    <a href="{{ protocol }}://{{ domain }}{% url 'accounts:activate' uid=uid token=token %}"
+       style="
+       background:#2563eb;
+       color:#ffffff;
+       text-decoration:none;
+       padding:12px 24px;
+       border-radius:8px;
+       display:inline-block;
+       font-weight:bold;
+       ">
+        فعال‌سازی حساب
+    </a>
+</div>
+
+<p>
+    اگر دکمه بالا کار نکرد، لینک زیر را در مرورگر باز کنید:
+</p>
+
+<p style="word-break:break-all;">
+    {{ protocol }}://{{ domain }}{% url 'accounts:activate' uid=uid token=token %}
+</p>
+
+<hr style="margin:30px 0;border:none;border-top:1px solid #e5e7eb;">
+
+<p style="font-size:13px;color:#6b7280;">
+    اگر شما این حساب را ایجاد نکرده‌اید، این ایمیل را نادیده بگیرید.
+</p>
+
+<p style="font-size:13px;color:#6b7280;">
+    با تشکر،
+    <br>
+    تیم مدیریت باشگاه
+</p>

@@ -14,19 +14,28 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+SECRET_KEY = config("SECRET_KEY")
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 
-ALLOWED_HOSTS = []
+DEBUG = config("DEBUG", default=False, cast=bool)
 
+DOMAIN = config("DOMAIN")
+PORT = config("PORT")
+PROTOCOL = config("PROTOCOL", default="http")
 
+ALLOWED_HOSTS = [
+    DOMAIN,
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    f"http://{DOMAIN}:{PORT}",
+    #f"https://{DOMAIN}:{PORT}",
+]
 # Application definition
 
 INSTALLED_APPS = [
@@ -36,7 +45,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
+    "widget_tweaks",
     "accounts",
     "members",
     "trainers",
@@ -174,6 +183,8 @@ THUMBNAIL_DEBUG = config(
     cast=bool
 )
 
-# DEBUG = False
-ALLOWED_HOSTS = ["*"]
-DOMAIN = config("DOMAIN")
+SECURE_PROXY_SSL_HEADER = (
+    "HTTP_X_FORWARDED_PROTO",
+    "https",
+)
+USE_X_FORWARDED_HOST = True

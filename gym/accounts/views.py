@@ -4,19 +4,35 @@ from django.urls import reverse_lazy, reverse
 from django.shortcuts import redirect
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views import View
-
 from django.utils.http import urlsafe_base64_decode
 from django.utils.encoding import force_str
-
 from .tokens import account_activation_token
 from .forms import LoginForm, RegisterForm
 from .models import User
 from .tasks import send_activation_email_task
-
 from trainers.models import TrainerProfile
 from members.models import MemberProfile
+from django.contrib.auth.views import PasswordResetView
+from django.conf import settings
 
 
+class CustomPasswordResetView(PasswordResetView):
+
+    def form_valid(self, form):
+        opts = {
+            "use_https": self.request.is_secure(),
+            "token_generator": self.token_generator,
+            "from_email": self.from_email,
+            "email_template_name": self.email_template_name,
+            "subject_template_name": self.subject_template_name,
+            "request": self.request,
+            "domain_override": f"{settings.DOMAIN}:{settings.PORT}",
+        }
+
+        form.save(**opts)
+
+        return super().form_valid(form)
+    
 class HomeView(TemplateView):
     template_name = "accounts/home.html"
 
@@ -43,6 +59,24 @@ class UserLoginView(LoginView):
 
         return super().form_valid(form)
 
+
+    def get_success_url(self):
+
+        if self.request.user.role == User.Role.TRAINER:
+            return reverse(
+                "trainers:dashboard"
+            )
+
+
+        if self.request.user.role == User.Role.MEMBER:
+            return reverse(
+                "members:dashboard"
+            )
+
+
+        return reverse(
+            "accounts:home"
+        )
 
     def get_success_url(self):
 

@@ -1,8 +1,11 @@
 from django import forms
 from django.contrib.auth.forms import (
     UserCreationForm,
-    AuthenticationForm
+    AuthenticationForm,
+    PasswordResetForm,
 )
+from django.core.mail import EmailMultiAlternatives
+from django.template.loader import render_to_string
 
 from .models import User
 
@@ -18,7 +21,6 @@ class RegisterForm(UserCreationForm):
 
 
     class Meta:
-
         model = User
 
         fields = (
@@ -36,7 +38,6 @@ class RegisterForm(UserCreationForm):
     def __init__(self, *args, **kwargs):
 
         super().__init__(*args, **kwargs)
-
 
         for name, field in self.fields.items():
 
@@ -94,3 +95,57 @@ class LoginForm(AuthenticationForm):
             raise forms.ValidationError(
                 "ابتدا ایمیل خود را تایید کنید."
             )
+
+
+
+class CustomPasswordResetForm(PasswordResetForm):
+
+    def send_mail(
+        self,
+        subject_template_name,
+        email_template_name,
+        context,
+        from_email,
+        to_email,
+        html_email_template_name=None,
+    ):
+
+        subject = render_to_string(
+            subject_template_name,
+            context
+        )
+
+        subject = "".join(
+            subject.splitlines()
+        )
+
+
+        text_content = render_to_string(
+            email_template_name,
+            context
+        )
+
+
+        email = EmailMultiAlternatives(
+            subject,
+            text_content,
+            from_email,
+            [to_email],
+        )
+
+
+        if html_email_template_name:
+
+            html_content = render_to_string(
+                html_email_template_name,
+                context
+            )
+
+
+            email.attach_alternative(
+                html_content,
+                "text/html"
+            )
+
+
+        email.send()
