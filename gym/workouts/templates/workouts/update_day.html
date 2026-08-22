@@ -8,19 +8,17 @@
 
         <div class="card__header">
             <h2 class="card__title">
-                ویرایش پروفایل
+                ویرایش روز تمرین
             </h2>
 
             <p class="card__subtitle">
-                اطلاعات کاربری خود را تغییر دهید
+                اطلاعات این روز را تغییر دهید
             </p>
         </div>
 
-
-        <form method="post" enctype="multipart/form-data">
+        <form method="post">
 
             {% csrf_token %}
-
 
             {% for field in form %}
 
@@ -30,49 +28,36 @@
                     {{ field.label }}
                 </label>
 
-
                 {{ field }}
 
-
                 {% if field.errors %}
-
                 <div class="field__error">
                     {{ field.errors }}
                 </div>
-
                 {% endif %}
-
 
             </div>
 
             {% endfor %}
 
+            <div class="actions">
 
+                <button class="btn btn--primary" type="submit">
+                    ذخیره تغییرات
+                </button>
 
-            <button 
-            class="btn btn--primary"
-            type="submit">
+                <a
+                    class="btn btn--secondary"
+                    href="{% url 'workouts:detail' object.plan.id %}">
+                    انصراف
+                </a>
 
-                ذخیره تغییرات
-
-            </button>
-
-
-            <a 
-            class="btn btn--secondary"
-            href="{% url 'accounts:profile' %}">
-
-                بازگشت
-
-            </a>
-
+            </div>
 
         </form>
-
 
     </div>
 
 </div>
-
 
 {% endblock %}

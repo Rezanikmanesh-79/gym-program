@@ -5,14 +5,13 @@
 <div class="card">
 
     <h2 class="card__title">
-        ویرایش اطلاعات
+        ویرایش برنامه تمرینی
     </h2>
 
 
     <form method="post">
 
         {% csrf_token %}
-
 
         {% for field in form %}
 
@@ -23,7 +22,6 @@
             </label>
 
             {{ field }}
-
 
             {% if field.errors %}
             <div class="field__error">
@@ -36,10 +34,19 @@
         {% endfor %}
 
 
-        <button class="btn btn--primary" type="submit">
-            ذخیره تغییرات
-        </button>
+        <div class="actions">
 
+            <button class="btn btn--primary" type="submit">
+                ذخیره تغییرات
+            </button>
+
+            <a
+            class="btn btn--secondary"
+            href="{% url 'workouts:detail' object.id %}">
+                انصراف
+            </a>
+
+        </div>
 
     </form>
 

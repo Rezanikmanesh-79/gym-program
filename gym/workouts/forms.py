@@ -77,6 +77,7 @@ class ExerciseForm(forms.ModelForm):
             "sets",
             "reps",
             "rest_time",
+            "video_link",
             "notes",
         )
 
@@ -93,6 +94,13 @@ class ExerciseForm(forms.ModelForm):
                 field.widget.attrs.update({
                     "class": "textarea",
                     "placeholder": "توضیحات حرکت"
+                })
+
+            elif name == "video_link":
+
+                field.widget.attrs.update({
+                    "class": "input",
+                    "placeholder": "لینک ویدیوی آموزشی (اختیاری)"
                 })
 
             else:

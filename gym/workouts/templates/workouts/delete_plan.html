@@ -7,11 +7,11 @@
     <div class="card">
 
         <h2 class="card__title">
-            تایید حذف
+            حذف برنامه تمرینی
         </h2>
 
         <p class="card__subtitle">
-            آیا مطمئن هستید که می‌خواهید حذف کنید؟
+            آیا از حذف «{{ object.title }}» مطمئن هستید؟
         </p>
 
 
@@ -19,22 +19,26 @@
 
             {% csrf_token %}
 
-            <button 
-                class="btn btn--danger"
-                type="submit">
+            <div class="actions">
 
-                بله، حذف کن
+                <button 
+                    class="btn btn--danger"
+                    type="submit">
 
-            </button>
+                    بله، حذف کن
+
+                </button>
 
 
-            <a 
-                class="btn btn--secondary"
-                href="javascript:history.back()">
+                <a 
+                    class="btn btn--secondary"
+                    href="{% url 'workouts:member_workouts' object.member.id %}">
 
-                انصراف
+                    انصراف
 
-            </a>
+                </a>
+
+            </div>
 
         </form>
 

@@ -86,32 +86,32 @@ class Exercise(models.Model):
         related_name="exercises"
     )
 
-
     name = models.CharField(
         max_length=100
     )
-
 
     sets = models.PositiveSmallIntegerField(
         default=3
     )
 
-
     reps = models.PositiveSmallIntegerField(
         default=10
     )
-
 
     rest_time = models.PositiveSmallIntegerField(
         default=60,
         help_text="Rest time in seconds"
     )
 
+    video_link = models.URLField(
+        max_length=500,
+        blank=True,
+        help_text="لینک ویدیوی آموزشی حرکت (اختیاری)"
+    )
 
     notes = models.TextField(
         blank=True
     )
-
 
     def __str__(self):
         return self.name

@@ -33,8 +33,7 @@ ALLOWED_HOSTS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    f"http://{DOMAIN}:{PORT}",
-    #f"https://{DOMAIN}:{PORT}",
+    f"https://{DOMAIN}:{PORT}",
 ]
 # Application definition
 
@@ -50,7 +49,6 @@ INSTALLED_APPS = [
     "members",
     "trainers",
     "workouts",
-    "nutrition",
     "tickets",
 ]
 
